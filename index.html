@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7e8f5"><title>A Little World Called Siddhi ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--ink:#513b59;--pink:#f5cde2;--lav:#d9d0f4;--deep:#886ca7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:linear-gradient(145deg,#fff5fa,#f2efff 55%,#fff8f1);overflow:hidden}
+.sparkle{position:fixed;pointer-events:none;color:#c49bce;opacity:.55;animation:float 8s ease-in-out infinite;z-index:0}@keyframes float{50%{transform:translateY(-20px) rotate(14deg)}}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(14px,4vw,40px);background:#fff9f0c9;backdrop-filter:blur(14px);border-bottom:1px solid #ead9ee}
+.brand{font-family:'Playfair Display',serif;color:#8d6b9c;font-size:1.1rem}.counter{font-size:.75rem;color:#927b9c}
+main{position:relative;z-index:1;height:calc(100svh - 62px);display:grid;place-items:center;padding:16px;overflow:hidden}
+.page{display:none;width:min(100%,980px);max-height:100%;overflow:auto;animation:enter .42s ease both}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.hero,.panel{background:#ffffffb5;border:1px solid #fff;border-radius:30px;padding:clamp(22px,5vw,48px);box-shadow:0 20px 65px #bda3cf2b;text-align:center}
+.hero{max-width:760px;margin:auto}.kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;color:#9b79a9}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(3rem,10vw,6rem);line-height:1;margin:16px 0;color:#8d6b9c}h2{font-size:clamp(2rem,6vw,3.2rem);margin:10px 0 14px}.subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:#8b7197}.note{color:#8e7898;font-size:.88rem;line-height:1.75}
+.btn{border:0;border-radius:30px;padding:12px 21px;background:linear-gradient(100deg,#d9b7e8,#f2c5dd);color:#573f63;font-weight:700;cursor:pointer;box-shadow:0 8px 22px #c6a5d044;margin:7px}
+.btn.secondary{background:#fff;border:1px solid #e8d8ee;box-shadow:none}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.photo{background:#fff;padding:9px 9px 14px;border-radius:12px;box-shadow:0 12px 30px #987ba51c;transform:rotate(var(--tilt))}.photo img{width:100%;height:clamp(150px,24vh,235px);object-fit:cover;border-radius:7px;display:block}.photo p{font-family:'Playfair Display',serif;font-style:italic;text-align:center;color:#80678d;font-size:.88rem;margin:10px 0 0}
+.suar{font-size:4.5rem;margin:8px}.letter{max-width:650px;margin:16px auto;line-height:1.9;font-family:'Playfair Display',serif;font-size:1.1rem;text-align:center}
+.gift{font-size:5rem;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 10px 12px #b98ec966);transition:.3s}.gift:hover{transform:translateY(-6px) rotate(-5deg)}
+.hidden{display:none!important}.reveal{animation:enter .5s ease both}
+.music{position:fixed;z-index:10;right:12px;bottom:12px;background:#fffaf3ed;border:1px solid #ead9ee;border-radius:40px;padding:8px 10px;box-shadow:0 8px 24px #987ba533;display:flex;gap:8px;align-items:center}.music button{border:0;background:#ead9f2;color:#644a70;border-radius:24px;padding:9px 12px;cursor:pointer;font-weight:700}.music span{font-size:.72rem;color:#715d7b}
+
+.letter-modal{position:fixed;inset:0;z-index:50;background:#48365399;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
+.letter-modal.open{display:grid;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.letter-card{width:min(100%,520px);max-height:88svh;overflow:auto;background:linear-gradient(145deg,#fffafd,#f4efff);border:1px solid #fff;border-radius:26px;padding:clamp(22px,5vw,38px);text-align:center;box-shadow:0 25px 80px #281c3566;animation:letterPop .35s ease both}
+@keyframes letterPop{from{transform:translateY(18px) scale(.96)}to{transform:none}}
+.letter-icon{font-size:2.7rem}.letter-title{font:clamp(1.6rem,5vw,2.1rem) 'Playfair Display',serif;color:#936fa4;margin:10px 0}
+.letter-copy{font:1.08rem/1.9 'Playfair Display',serif;color:#725d7d;white-space:pre-line;margin:16px 0}
+.photo{cursor:pointer}.photo:focus{outline:3px solid #d9b7e8;outline-offset:4px}
+.photo-hint{font-size:.72rem;color:#a187aa;text-align:center;margin-top:5px}
+
+@media(max-width:560px){header{padding:12px 15px}main{height:calc(100svh - 54px);padding:10px}.page{max-height:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo img{height:clamp(135px,21vh,190px)}.photo{padding:7px 7px 11px}.music span{display:none}.panel,.hero{border-radius:23px}}
+</style></head>
+<body>
+<div class="sparkle" style="top:12%;left:7%">✦</div><div class="sparkle" style="top:34%;right:8%;animation-delay:2s">♡</div><div class="sparkle" style="top:72%;left:5%;animation-delay:1s">✧</div>
+<header><div class="brand">For Siddhi ♡</div><div class="counter" id="counter">01 / 06</div></header>
+<main>
+<section class="page active" data-page="0"><div class="hero">
+ <div class="kicker">A tiny universe, made for you</div><h1>Dear Siddhi<span style="color:#d69ac4"> ♡</span></h1>
+ <p class="subtitle">A little world called Siddhi.</p><p class="note">A place for pretty memories, silly jokes, warm wishes<br>and all the little things that make you, you.</p>
+ <div class="actions"><button class="btn" data-go="1">Enter your little world ✨</button></div><div class="note">5 January · Your day, your magic</div>
+</div></section>
+
+<section class="page" data-page="1"><div class="panel">
+ <div class="kicker">little moments, big feelings</div><h2>Our Memory Lane</h2><p class="note">Ten little snapshots, each keeping its own tiny story. Some are cute, some are chaotic — all are here to make you smile.</p>
+ <div class="grid" id="gallery" style="margin-top:22px"></div>
+ <div class="actions"><button class="btn secondary" data-go="0">← Back</button><button class="btn" data-go="2">Next surprise →</button></div>
+</div></section>
+
+<section class="page" data-page="2"><div class="panel">
+ <div class="kicker">the very official nonsense department</div><div class="suar">🐷💗</div><h2>The Suar Chronicles</h2><p class="subtitle">A friendship certified 100% pagal.</p>
+ <p class="note" style="max-width:600px;margin:18px auto">Sometimes best friends, sometimes partners in nonsense, and sometimes just two suars calling each other suar. Honestly, iconic behaviour. 😂</p>
+ <p style="font:1.2rem 'Playfair Display',serif">Happy Birthday, you little suar! 🐽</p>
+ <div class="actions"><button class="btn secondary" data-go="1">← Back</button><button class="btn" data-go="3">There's more →</button></div>
+</div></section>
+
+<section class="page" data-page="3"><div class="panel">
+ <div class="kicker">psst... there's something for you</div><h2>A Little Surprise</h2><p class="note">Some gifts are wrapped in paper. This one is wrapped in a little bit of magic.</p>
+ <button class="gift" id="giftBtn" aria-label="Open the gift">🎁</button><p class="note">Tap the gift to open it</p>
+ <div id="giftReveal" class="hidden"><div class="reveal" style="font-size:3.5rem">🧸💌</div><h3 style="font-size:2rem">A tiny reminder</h3><p class="note">You deserve kind days, happy surprises, loud laughter and all the beautiful things life has waiting for you.</p></div>
+ <div class="actions"><button class="btn secondary" data-go="2">← Back</button><button class="btn" data-go="4">Open your letter →</button></div>
+</div></section>
+
+<section class="page" data-page="4"><div class="panel">
+ <div class="kicker">a little note, just for you</div><h2>One for the Heart ♡</h2>
+ <p class="letter">Happy Birthday, Siddhi! May you always find reasons to laugh until your cheeks hurt, people who appreciate your heart, and little adventures that become your favourite stories. Thank you for being your wonderfully chaotic self. Never lose that spark — and never stop being a little suar. 😂💗</p>
+ <div style="font-size:2.5rem">🌷✨💌</div>
+ <div class="actions"><button class="btn secondary" data-go="3">← Back</button><button class="btn" data-go="5">Make a wish →</button></div>
+</div></section>
+
+<section class="page" data-page="5"><div class="panel">
+ <div class="kicker">one last thing, birthday girl</div><h2>Make a Wish ✨</h2><p class="note">Close your eyes for a second, make your biggest wish, and let this new year bring you closer to it.</p>
+ <div style="font-size:4rem">🎂🕯️🌷</div><button class="btn" id="wishBtn">I made a wish ♡</button>
+ <div id="wishMessage" class="hidden reveal"><h3 style="font-size:2rem;color:#9a75a7">Happy Birthday, Siddhi!</h3><p class="letter">May your days be full of reasons to smile, people who value you, adventures worth remembering, and little moments that turn into favourite memories. Keep being wonderfully you. And please, thoda kam suar banna. 😂💗</p><p class="subtitle">With lots of birthday magic, always ♡</p></div>
+ <div class="actions"><button class="btn secondary" data-go="4">← Back</button><button class="btn" data-go="0">Back to beginning ↺</button></div>
+</div></section>
+</main>
+
+<div class="letter-modal" id="photoLetterModal" role="dialog" aria-modal="true" aria-labelledby="photoLetterTitle">
+ <div class="letter-card"><div class="letter-icon">💌🌷</div><div class="kicker" id="photoLetterNumber">A little note for you</div>
+ <h2 class="letter-title" id="photoLetterTitle">A tiny memory</h2><p class="letter-copy" id="photoLetterCopy"></p>
+ <button class="btn" id="closePhotoLetter">Close this little letter ♡</button></div></div>
+
+<div class="music"><span id="musicStatus">Alfaaz · Hamza Malik & Zain Zohaib</span><button id="musicBtn">▶ Play music</button></div>
+<audio id="birthdayAudio" src="assets/alfaaz.mp3" preload="auto" loop></audio>
+<script>
+const captions=["A little moment worth keeping ♡","A memory with its own sparkle ✨","The cutest kind of chaos 🌷","A frame full of good vibes","One for the memory books 💗","Little things, lovely memories","A smile to come back to 🌸","A moment frozen in time","Just a little bit of magic ✨","And one more reason to smile ♡"];
+const gallery=document.getElementById('gallery');
+for(let i=1;i<=10;i++){const card=document.createElement('div');card.className='photo';card.style.setProperty('--tilt',`${(i%2?1:-1)*(i%3+.4)}deg`);const img=document.createElement('img');img.src=`assets/memory-${String(i).padStart(2,'0')}.webp`;img.alt=`Birthday memory ${i}`;img.loading='lazy';const p=document.createElement('p');p.textContent=captions[i-1];const hint=document.createElement('div');hint.className='photo-hint';hint.textContent='Tap for a little letter 💌';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Open letter for memory ${i}`);card.append(img,p,hint);card.addEventListener('click',()=>openPhotoLetter(i));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhotoLetter(i)}});gallery.append(card)}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',Number(p.dataset.page)===n));document.getElementById('counter').textContent=`${String(n+1).padStart(2,'0')} / 06`;history.replaceState(null,'',`#page-${n+1}`); }
+
+const photoLetters = [
+ "Some pictures become little time capsules. This one is a reminder that even ordinary moments can turn into favourite memories. Keep collecting reasons to smile, Siddhi. ♡",
+ "A tiny note for a very special human: never forget how much happiness your silly, wonderful self brings into the little moments around you. 🌷",
+ "If life ever gets too serious, remember that there is always room for laughter, random talks and a little harmless suar-giri. 😂",
+ "Not every beautiful memory needs a big story. Sometimes a picture, a smile and the right person are more than enough. ✨",
+ "A reminder to keep being exactly who you are — kind, funny, a little dramatic and completely unforgettable in your own way. 💗",
+ "Some days pass quickly, but the memories stay. Hope this one brings a small smile whenever you see it again. 🌸",
+ "Official note: you are allowed to be celebrated, appreciated and spoiled with happiness today. Birthday rules. 🎀",
+ "May you always have people who make you feel included, valued and free to be your wonderfully weird self. ♡",
+ "This little photo comes with a big wish: more laughter, more adventures and countless moments that make your heart feel light. 🦋",
+ "And finally, to the birthday suar: stay happy, stay magical and never stop being your lovely chaotic self. Happy Birthday, Siddhi! 🐷💗"
+];
+function openPhotoLetter(i){
+ document.getElementById('photoLetterNumber').textContent=`Memory ${String(i).padStart(2,'0')} · a note just for you`;
+ document.getElementById('photoLetterTitle').textContent=["A little keepsake ♡","A note to remember","A tiny dose of joy","A moment to keep","Just being you","A soft little reminder","Birthday privilege 🎀","Always be you","More magic ahead","To the birthday suar 🐷"][i-1];
+ document.getElementById('photoLetterCopy').textContent=photoLetters[i-1];
+ document.getElementById('photoLetterModal').classList.add('open');
+}
+function closePhotoLetter(){document.getElementById('photoLetterModal').classList.remove('open')}
+document.getElementById('closePhotoLetter').addEventListener('click',closePhotoLetter);
+document.getElementById('photoLetterModal').addEventListener('click',e=>{if(e.target.id==='photoLetterModal')closePhotoLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhotoLetter()});
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(Number(b.dataset.go))));
+const audio=document.getElementById('birthdayAudio'),musicBtn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus');
+async function playMusic(){try{await audio.play();musicBtn.textContent='Ⅱ Pause';status.textContent='Now playing · Alfaaz'}catch(e){musicBtn.textContent='▶ Tap to play';status.textContent='Tap to start · Alfaaz'}}
+audio.addEventListener('pause',()=>musicBtn.textContent='▶ Play music');audio.addEventListener('play',()=>musicBtn.textContent='Ⅱ Pause');
+musicBtn.addEventListener('click',()=>audio.paused?playMusic():audio.pause());window.addEventListener('load',playMusic);
+document.getElementById('giftBtn').addEventListener('click',()=>{document.getElementById('giftReveal').classList.remove('hidden');document.getElementById('giftBtn').textContent='🎀'});
+document.getElementById('wishBtn').addEventListener('click',()=>{document.getElementById('wishMessage').classList.remove('hidden');document.getElementById('wishBtn').textContent='Wish sent ✨'});
+const match=location.hash.match(/page-(\d+)/);if(match)showPage(Math.min(5,Math.max(0,Number(match[1])-1)));
+</script></body></html>
